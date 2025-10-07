@@ -1,38 +1,88 @@
-Architecture
+# SnatchBE
 
-/snatch-backend
-├── src
-│   ├── config/
-│   │   ├── env.js              # environment variables loader
-│   │   ├── db.js               # MongoDB connection
-│   │   ├── livekit.js          # LiveKit SDK setup (or Mediasoup instance)
-│   │
-│   ├── models/
-│   │   ├── room.model.js       # Room schema
-│   │   ├── user.model.js       # User schema
-│   │
-│   ├── controllers/
-│   │   ├── room.controller.js  # createRoom, getRoom, joinRoom REST APIs
-│   │
-│   ├── sockets/
-│   │   ├── index.js            # main socket setup
-│   │   ├── room.socket.js      # join, leave, signaling, snatch events
-│   │
-│   ├── services/
-│   │   ├── room.service.js     # business logic for room/subroom
-│   │   ├── livekit.service.js  # creates subrooms, manages tracks
-│   │
-│   ├── utils/
-│   │   ├── logger.js           # Winston logger
-│   │   ├── eventSchemas.js     # shared socket event definitions
-│   │
-│   ├── routes/
-│   │   ├── room.routes.js      # Express routes for REST APIs
-│   │
-│   ├── app.js                  # Express app setup
-│   └── server.js               # HTTP + Socket.IO + LiveKit init
-│
+Backend for Snatch: Real-time Room Management & LiveKit Integration
+
+## Architecture Overview
+
+```mermaid
+graph TD
+	 Client[Client App]
+	 Server[Express Server]
+	 Sockets[Socket.IO]
+	 LiveKit[LiveKit Service]
+	 DB[(MongoDB)]
+	 Client -->|HTTP| Server
+	 Client -->|WebSocket| Sockets
+	 Server -->|API| LiveKit
+	 Server --> DB
+	 Sockets --> Server
+	 Sockets --> DB
+```
+
+## Features
+- Real-time room creation and management
+- LiveKit video/audio integration
+- User authentication and management
+- Event logging
+- RESTful API & WebSocket support
+
+## Folder Structure
+```
+├── app.js
+├── server.js
+├── config/
+│   ├── db.js
+│   └── livekit.js
+├── controllers/
+│   └── room.controller.js
+├── models/
+│   ├── room.model.js
+│   └── user.model.js
+├── routes/
+│   └── room.routes.js
+├── services/
+│   ├── livekit.service.js
+│   └── room.service.js
+├── sockets/
+│   ├── index.js
+│   └── room.socket.js
+├── utils/
+│   ├── eventSchema.js
+│   └── logger.js
 ├── package.json
 └── README.md
+```
 
+## Setup & Installation
+1. Clone the repository:
+	```powershell
+	git clone https://github.com/siddheshThorat04/snatchBE.git
+	cd snatchBE
+	```
+2. Install dependencies:
+	```powershell
+	npm install
+	```
+3. Configure environment variables in `.env` (see `config/` for details).
+4. Start the server:
+	```powershell
+	npm start
+	```
 
+## Usage
+- Access REST APIs via `/api/room` endpoints
+- Connect via WebSocket for real-time updates
+- Integrate with LiveKit for media features
+
+## Technologies Used
+- Node.js
+- Express.js
+- Socket.IO
+- MongoDB
+- LiveKit
+
+## Contributing
+Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
+
+## License
+MIT
